@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 輔助學習實驗成果 - 115206026</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #333; }
+    h1 { border-bottom: 2px solid #2b6cb0; padding-bottom: 10px; color: #1a365d; }
+    h2 { color: #2b6cb0; margin-top: 30px; }
+    img { max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; margin: 15px 0; }
+    table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: center; }
+    th { background-color: #f0f4f8; }
+    .links a { display: inline-block; margin-right: 12px; margin-bottom: 8px; padding: 8px 14px; background: #2b6cb0; color: #fff; text-decoration: none; border-radius: 6px; }
+    .links a:hover { background: #1a365d; }
+    .note { background: #fff5f5; border-left: 4px solid #e53e3e; padding: 10px 15px; margin: 15px 0; }
+  </style>
+</head>
+<body>
+  <h1>AI 輔助學習實驗成果</h1>
+  <p><strong>學號：</strong>115206026 ｜ <strong>課程：</strong>行政統計學</p>
+
+  <h2>實驗說明</h2>
+  <p>本頁整理我在「AI 輔助學習實驗」完成的任務 A（以 AI 模擬中央極限定理），以及相關的圖表、程式碼與 AI 對話紀錄。</p>
+
+  <h2>任務 A｜用 AI 模擬中央極限定理</h2>
+  <h3>模擬設定</h3>
+  <ul>
+    <li><strong>母體分配：</strong>指數分配（模擬客服平均等候時間 5 分鐘，&mu; = 5，&sigma; = 5，嚴重右偏）</li>
+    <li><strong>抽樣條件：</strong>每組抽樣數 n = 1（對照）、n = 5、n = 30，各重複 1,000 組</li>
+    <li><strong>工具與亂數種子：</strong>Python 3（NumPy、Pandas、Matplotlib），seed = 42</li>
+  </ul>
+
+  <h3>模擬圖表</h3>
+  <img src="clt_exponential_histograms.png" alt="中央極限定理模擬直方圖">
+
+  <h3>統計摘要</h3>
+  <table>
+    <tr>
+      <th>每組抽樣數 (n)</th>
+      <th>平均數 (Mean)</th>
+      <th>標準差 (SD)</th>
+      <th>理論標準誤</th>
+      <th>偏態係數 (Skewness)</th>
+      <th>數值範圍 (分)</th>
+    </tr>
+    <tr><td>n = 1</td><td>5.0718</td><td>5.1380</td><td>5.0000</td><td>1.9492</td><td>[0.01, 37.35]</td></tr>
+    <tr><td>n = 5</td><td>4.8875</td><td>2.2976</td><td>2.2361</td><td>0.9276</td><td>[0.66, 15.10]</td></tr>
+    <tr><td>n = 30</td><td>5.0212</td><td>0.9013</td><td>0.9129</td><td>0.3282</td><td>[2.42, 8.29]</td></tr>
+  </table>
+
+  <h3>我的解讀</h3>
+  <ol>
+    <li><strong>各張圖的中心大約在哪裡？</strong>三張圖的平均數都落在 5 分鐘左右（5.07、4.89、5.02 分鐘），非常接近原本設定的母體平均等待時間 5 分鐘。</li>
+    <li><strong>哪一張最集中？</strong>n = 30 的圖最集中。隨著每組抽樣數增加，標準差由 5.14 降到 2.30，再降到 0.90，與理論標準誤 0.91 非常接近，數值範圍也大幅縮小。</li>
+    <li><strong>形狀有什麼變化？</strong>n = 1 呈現極度右偏（偏態係數 1.95）；n = 5 右尾明顯縮短（偏態係數降到 0.93）；到了 n = 30，右偏幾乎消失，變成接近對稱的鐘形曲線（偏態係數降到 0.33）。</li>
+    <li><strong>圖上每一筆觀察值代表什麼？</strong>代表「隨機抽出 n 位客服來電客戶後，計算出的平均等待時間（分鐘）」。</li>
+  </ol>
+
+  <h3>檔案下載與 AI 對話紀錄</h3>
+  <div class="links">
+    <a href="clt_exponential.py">模擬程式 (clt_exponential.py)</a>
+    <a href="clt_exponential_simulation.csv">模擬資料 (CSV)</a>
+    <a href="這裡換成你的AI對話分享連結" target="_blank">AI 對話紀錄</a>
+  </div>
+  <p><small>（※ 記得把上方「AI 對話紀錄」的連結換成你自己的對話分享連結！）</small></p>
+</body>
+</html>
