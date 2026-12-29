@@ -1,4 +1,4 @@
-code_content = '''import pandas as pd
+import pandas as pd
 import numpy as np
 from scipy import stats
 
@@ -51,9 +51,3 @@ print("\\n=== 獨立樣本 t 檢定結果 ===")
 print(f"Student's t: t = {t_stud:.4f}, df = {df_stud}, p = {p_stud:.4f}")
 print(f"Welch's t:   t = {t_welch:.4f}, df = {df_welch:.4f}, p = {p_welch:.4f}")
 print(f"Cohen's d:   {cohen_d:.4f}")
-'''
-
-with open("task_b_analysis.py", "w", encoding="utf-8") as f:
-    f.write(code_content)
-
-print("task_b_analysis.py created successfully.")
