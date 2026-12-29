@@ -64,5 +64,99 @@
     <a href="clt_exponential_simulation.csv">模擬資料 (CSV)</a>
     <a href="https://share.gemini.google/IfDwRWIRebF6" target="_blank">AI 對話紀錄</a>
   </div>
+<!-- 任務 B 區塊開始 -->
+<hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;">
+
+<h2>任務 B｜用 JASP 核對 AI 的問卷分析</h2>
+
+<h3>1. 研究問題與變項設定</h3>
+<ul>
+  <li><strong>研究問題：</strong>不同生理性別（<code>q0002</code>）在態度題（<code>q0046</code>）上的平均分數是否具有顯著差異？</li>
+  <li><strong>統計方法：</strong>獨立樣本 t 檢定（Independent Samples T-Test），顯著水準 α = 0.05。</li>
+  <li><strong>分組變項（Grouping Variable）：</strong><code>q0002</code>（1 = 生理男，n = 305；2 = 生理女，n = 345）。</li>
+  <li><strong>依變項（Dependent Variable）：</strong><code>q0046</code>（1～4 分態度量表題，無遺漏值，總樣本 N = 650）。</li>
+  <li><strong>資料隱私聲明：</strong>原始問卷檔（<code>.jasp</code> 與 CSV）僅留存於本機電腦並依規定繳交至 Moodle，本公開頁面僅呈現彙整後之統計結果。</li>
+</ul>
+
+<h3>2. JASP vs. AI (Python) 結果對照表</h3>
+<table>
+  <tr>
+    <th>統計指標</th>
+    <th>JASP 結果</th>
+    <th>AI (Python) 結果</th>
+    <th>是否一致</th>
+    <th>差異說明／備註</th>
+  </tr>
+  <tr>
+    <td>有效樣本數 (N)</td>
+    <td>男 305 / 女 345</td>
+    <td>305 / 345</td>
+    <td>完全一致</td>
+    <td>無遺漏值</td>
+  </tr>
+  <tr>
+    <td>平均數 (Mean)</td>
+    <td>2.879 / 3.104</td>
+    <td>2.8787 / 3.1043</td>
+    <td>一致</td>
+    <td>僅四捨五入位數差異</td>
+  </tr>
+  <tr>
+    <td>標準差 (SD)</td>
+    <td>0.936 / 0.774</td>
+    <td>0.9363 / 0.7743</td>
+    <td>一致</td>
+    <td>僅四捨五入位數差異</td>
+  </tr>
+  <tr>
+    <td>標準誤 (SE)</td>
+    <td>0.054 / 0.042</td>
+    <td>0.0536 / 0.0417</td>
+    <td>一致</td>
+    <td>僅四捨五入位數差異</td>
+  </tr>
+  <tr>
+    <td>Student's t</td>
+    <td>-3.361 (df=648, p&lt;.001)</td>
+    <td>-3.3614 (df=648, p=0.0008)</td>
+    <td>一致</td>
+    <td>皆達顯著差異</td>
+  </tr>
+  <tr>
+    <td>Welch's t</td>
+    <td>-3.323 (df=591.607, p&lt;.001)</td>
+    <td>-3.3228 (df=591.6069, p=0.0009)</td>
+    <td>一致</td>
+    <td>變異數不相等，推薦採用</td>
+  </tr>
+  <tr>
+    <td>Cohen's d 效果量</td>
+    <td>-0.264 / -0.263</td>
+    <td>-0.2642</td>
+    <td>一致</td>
+    <td>小到中等效果量</td>
+  </tr>
+  <tr>
+    <td>Levene's 檢定 (F)</td>
+    <td>18.950 (p&lt;.001)</td>
+    <td>15.1532 (p=0.0001)</td>
+    <td>數值不同<br>（結論一致）</td>
+    <td>JASP 預設以「平均數」為中心；Python scipy 預設以「中位數」為中心（Brown-Forsythe）</td>
+  </tr>
+</table>
+
+<h3>3. 結果解讀與差異核對</h3>
+<ol>
+  <li><strong>檢定結論：</strong>由於兩組變異數同質性檢定達顯著（p &lt; .001），應採用 Welch's t 檢定結果（t = -3.323, df = 591.607, p &lt; .001）。在 α = 0.05 水準下拒絕虛無假設，顯示生理女（M = 3.104）在 <code>q0046</code> 的平均分數顯著高於生理男（M = 2.879），效果量 Cohen's d = -0.264 屬小到中等程度。</li>
+  <li><strong>核對 AI 差異原因：</strong>比對時發現兩邊的 Levene 檢定 F 值不同（JASP 為 18.950，Python 為 15.1532）。經查證後發現是因為 JASP 預設採用經典 Levene 檢定（以平均數為中心點），而 Python 的 <code>scipy.stats.levene</code> 預設採用中位數為中心點（Brown-Forsythe 檢定）。雖然數值不同，但兩者皆得出 p &lt; .001 的一致結論。</li>
+</ol>
+
+<h3>4. 任務 B 檔案與紀錄</h3>
+<div class="links">
+  <a href="task_b_analysis.py">AI 分析程式 (Python)</a>
+  <a href="task_b_report.pdf">任務 B 短報告 (PDF)</a>
+  <a href="https://share.gemini.google/IFDwRWIRebF6" target="_blank">AI 對話紀錄</a>
+</div>
+<!-- 任務 B 區塊結束 -->
 </body>
 </html>
